@@ -319,30 +319,37 @@
 
     .social {
       display:flex;
-      align-items:center;
-      gap:18px;
-    }
+    
+.social {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+}
 
-    .social a {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      width:36px;
-      height:36px;
-      color:#e2c28c;
-      transition:color .3s ease,transform .3s ease;
-    }
+.social a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #e2c28c;
+  flex-shrink: 0;
+  transition: color .3s ease, transform .3s ease;
+}
 
-    .social a:hover {
-      color:#fff;
-      transform:translateY(-3px);
-    }
+.social a:hover {
+  color: #fff;
+  transform: translateY(-3px);
+}
 
-    .social svg {
-      width:25px;
-      height:25px;
-      display:block;
-    }
+.social svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
 
     .copyright {
       display:flex;
