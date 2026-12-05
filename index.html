@@ -116,6 +116,21 @@ fetch('./data/site.json')
 
     if (contact && site.email) {
       contact.href = 'mailto:' + site.email;
+
+    const instagram = document.getElementById('instagramLink');
+const tiktok = document.getElementById('tiktokLink');
+
+if (instagram && site.instagram) {
+  instagram.href = site.instagram;
+} else if (instagram) {
+  instagram.style.display = 'none';
+}
+
+if (tiktok && site.tiktok) {
+  tiktok.href = site.tiktok;
+} else if (tiktok) {
+  tiktok.style.display = 'none';
+}
     }
 
     function renderItems(selector, items, emptyTitle, emptyText) {
