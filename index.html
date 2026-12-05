@@ -317,39 +317,36 @@
       font:15px "Playfair Display",serif;
     }
 
-    
-.social {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 24px;
-}
+    .social {
+      display:flex;
+      flex-direction:row;
+      flex-wrap:nowrap;
+      align-items:center;
+      justify-content:flex-start;
+      gap:24px;
+    }
 
-.social a {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  color: #e2c28c;
-  flex-shrink: 0;
-  transition: color .3s ease, transform .3s ease;
-}
+    .social a {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:48px;
+      height:48px;
+      color:#e2c28c;
+      flex-shrink:0;
+      transition:color .3s ease, transform .3s ease;
+    }
 
-.social a:hover {
-  color: #fff;
-  transform: translateY(-3px);
-}
+    .social a:hover {
+      color:#fff;
+      transform:translateY(-3px);
+    }
 
-.social svg {
-  width: 34px;
-  height: 34px;
-  display: block;
-}
-    
-}
+    .social svg {
+      width:34px;
+      height:34px;
+      display:block;
+    }
 
     .copyright {
       display:flex;
@@ -455,7 +452,7 @@
       <a class="active" href="#home">Home</a>
       <a href="#about">About</a>
       <a href="#library">Library</a>
-      <a href="#contact">Contact</a>
+      <a href="mailto:YOUR-EMAIL@example.com" class="email-link">Email</a>
     </nav>
 
     <a class="follow" href="#social-links">
@@ -498,7 +495,7 @@
       <div class="about">
         <h2>About the Author</h2>
         <p>Hade Ravielle is an independent author and creator who turns ideas into engaging, informative, and enjoyable digital reading experiences. Exploring a wide range of topics, each project is created with curiosity, creativity, and readers in mind.</p>
-        <a class="outline-button" href="#contact">Get in Touch&nbsp; →</a>
+        <a class="outline-button email-link" href="mailto:YOUR-EMAIL@example.com">Email Me&nbsp; →</a>
         <div class="signature">Hade Ravielle</div>
       </div>
 
@@ -529,7 +526,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#library">Library</a>
-        <a href="mailto:YOUR-EMAIL@example.com">Contact</a>
+        <a href="mailto:YOUR-EMAIL@example.com" class="email-link">Email</a>
       </div>
 
       <div class="social" id="social-links">
@@ -558,6 +555,41 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    function normalizeSocialUrl(value, platform) {
+      if (!value) return '';
+
+      let url = value.trim();
+
+      if (url.startsWith('@')) {
+        url = url.slice(1);
+      }
+
+      if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + platform + '.com/' + url.replace(/^\/+/, '');
+      }
+
+      try {
+        const parsed = new URL(url);
+        const host = parsed.hostname.toLowerCase();
+
+        if (
+          platform === 'instagram' &&
+          !['instagram.com', 'www.instagram.com'].includes(host)
+        ) return '';
+
+        if (
+          platform === 'tiktok' &&
+          !['tiktok.com', 'www.tiktok.com', 'm.tiktok.com'].includes(host)
+        ) return '';
+
+        parsed.search = '';
+        parsed.hash = '';
+        return parsed.toString();
+      } catch {
+        return '';
+      }
+    }
+
     fetch('./data/site.json')
       .then(response => {
         if (!response.ok) throw new Error('Could not load site data');
@@ -579,24 +611,25 @@
         setText('.hero .tagline', site.tagline);
         setText('.about p', site.bio);
 
-        const contact = document.querySelector(
-          '.foot-links a[href^="mailto:"]'
-        );
-
-        if (contact && site.email) {
-          contact.href = 'mailto:' + site.email;
+        if (site.email) {
+          document.querySelectorAll('.email-link').forEach(link => {
+            link.href = 'mailto:' + site.email.trim();
+          });
         }
 
         const instagram = document.getElementById('instagramLink');
         const tiktok = document.getElementById('tiktokLink');
 
-        if (instagram && site.instagram) {
-          instagram.href = site.instagram;
+        const instagramUrl = normalizeSocialUrl(site.instagram, 'instagram');
+        const tiktokUrl = normalizeSocialUrl(site.tiktok, 'tiktok');
+
+        if (instagramUrl) {
+          instagram.href = instagramUrl;
           instagram.style.display = 'inline-flex';
         }
 
-        if (tiktok && site.tiktok) {
-          tiktok.href = site.tiktok;
+        if (tiktokUrl) {
+          tiktok.href = tiktokUrl;
           tiktok.style.display = 'inline-flex';
         }
 
@@ -658,123 +691,8 @@
       .catch(error => console.error('Content loading error:', error));
   </script>
 </body>
-</html>
-an><span class="motto">Read · Learn · Be Inspired</span></div>
-  </footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+  </html>
 
-  
-<script>
-fetch('./data/site.json')
-  .then(response => response.json())
-  .then(site => {
-    const setText = (selector, value) => {
-      if (value) {
-        document.querySelectorAll(selector).forEach(el => {
-          el.textContent = value;
-        });
-      }
-    };
-
-    setText('.brand-name', site.author);
-    setText('.eyebrow', site.eyebrow);
-    setText('.hero h1', site.author);
-    setText('.hero .script', site.headline);
-    setText('.hero .tagline', site.tagline);
-    setText('.about p', site.bio);
-
-    const contact = document.querySelector(
-      '.foot-links a[href^="mailto:"]'
-    );
-
-    if (contact && site.email) {
-      contact.href = 'mailto:' + site.email;
-
-    const instagram = document.getElementById('instagramLink');
-const tiktok = document.getElementById('tiktokLink');
-
-if (instagram && site.instagram) {
-  instagram.href = site.instagram;
-} else if (instagram) {
-  instagram.style.display = 'none';
-}
-
-if (tiktok && site.tiktok) {
-  tiktok.href = site.tiktok;
-} else if (tiktok) {
-  tiktok.style.display = 'none';
-}
-    }
-
-    function renderItems(selector, items, emptyTitle, emptyText) {
-      const heading = document.querySelector(selector);
-      if (!heading || !items || !items.length) return;
-
-      const oldPlaceholder = heading.nextElementSibling;
-      if (!oldPlaceholder) return;
-
-      const container = document.createElement('div');
-      container.style.cssText =
-        'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:24px';
-
-      items.forEach(item => {
-        const card = document.createElement('article');
-        card.style.cssText =
-          'background:#fbf7ef;border:1px solid #d9c6a8;border-radius:12px;padding:20px';
-
-        if (item.cover) {
-          const img = document.createElement('img');
-          img.src = item.cover;
-          img.alt = item.title || 'Book cover';
-          img.style.cssText =
-            'width:100%;max-height:260px;object-fit:contain;margin-bottom:12px';
-          card.appendChild(img);
-        }
-
-        const title = document.createElement('h3');
-        title.textContent = item.title || '';
-        card.appendChild(title);
-
-        const description = document.createElement('p');
-        description.textContent = item.description || '';
-        card.appendChild(description);
-
-        if (item.link) {
-          const link = document.createElement('a');
-          link.href = item.link;
-          link.textContent = 'View Work →';
-          link.className = 'outline-button';
-          card.appendChild(link);
-        }
-
-        container.appendChild(card);
-      });
-
-      oldPlaceholder.replaceWith(container);
-    }
-
-    renderItems(
-      '.showcase h2:first-child',
-      site.featured,
-      'Your featured work will appear here.',
-      'A space for your best creations.'
-    );
-
-    renderItems(
-      '#library',
-      site.books,
-      'Your library is waiting.',
-      'Your books and creations will be displayed here.'
-    );
-  })
-  .catch(error => console.error('Content loading error:', error));
-</script>
-  
-</body>
-</html>
-an><span class="motto">Read · Learn · Be Inspired</span></div>
-  </footer>
-  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 
   
 <script>
