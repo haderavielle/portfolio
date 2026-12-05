@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hade Ravielle — author, creator, and storyteller. One author, countless topics, endless possibilities.">
+  <meta name="theme-color" content="#f5efe5">
+  <title>Hade Ravielle | Author Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--cream:#f5efe5;--paper:#fbf7ef;--ink:#211b16;--muted:#766b5e;--gold:#b88a48;--gold2:#d7b477;--line:#d9c6a8;--dark:#17120e}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}.serif{font-family:"Playfair Display",serif}
+    .topbar{height:78px;padding:0 clamp(20px,5vw,72px);display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-bottom:1px solid #e5d9c7;position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{font-size:34px;color:var(--gold);line-height:1}.brand-name{font:600 25px "Playfair Display",serif;line-height:1.05}.brand-sub{font-size:9px;letter-spacing:2.4px;text-align:center;margin-top:4px;color:var(--muted)}
+    nav{display:flex;align-items:center;gap:clamp(18px,4vw,54px);font:600 15px "Playfair Display",serif}nav a{padding:9px 0;border-bottom:2px solid transparent}nav a:hover,nav a.active{border-color:var(--gold)}
+    .follow{background:var(--dark);color:#fff;border-radius:30px;padding:12px 20px;font-size:12px;letter-spacing:.3px}.follow span{color:var(--gold2);margin-right:6px}
+    .hero{min-height:440px;background:linear-gradient(90deg,rgba(17,13,10,.97) 0%,rgba(17,13,10,.9) 43%,rgba(17,13,10,.15) 100%),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;color:#fff;padding:70px clamp(24px,7vw,110px)}
+    .hero-copy{max-width:720px}.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:#e8d9c4;margin-bottom:14px}.eyebrow:after{content:"";display:inline-block;width:95px;height:1px;background:var(--gold);vertical-align:middle;margin-left:18px}
+    h1{font:500 clamp(54px,8vw,96px)/1.02 "Playfair Display",serif;margin:0 0 12px;letter-spacing:-2px}.script{font:italic clamp(27px,4vw,43px) "Playfair Display",serif;color:#e8d0a9;margin:0 0 12px}.tagline{font-size:17px;margin:0 0 28px;color:#eee8df}
+    .gold-button{display:inline-block;background:linear-gradient(110deg,#c39755,#e1bd7d);color:#21170d;padding:13px 25px;border-radius:30px;font:600 14px "Playfair Display",serif;transition:transform .2s}.gold-button:hover{transform:translateY(-2px)}
+    .showcase{padding:34px clamp(20px,6.5vw,90px) 40px;background:radial-gradient(ellipse at 0 50%,#efe3d1 0,transparent 34%),radial-gradient(ellipse at 100% 80%,#efe3d1 0,transparent 32%),var(--cream)}
+    .section-title{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 18px;font:600 30px "Playfair Display",serif;text-align:center}.section-title:before,.section-title:after{content:"";height:2px;width:min(18vw,170px);background:linear-gradient(90deg,transparent,var(--gold))}
+    .section-title:after{transform:scaleX(-1)}
+    .placeholder{min-height:156px;border:1px solid #cdb48e;border-radius:12px;background:rgba(255,255,255,.36);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;margin-bottom:22px}
+    .placeholder-icon{font-size:38px;color:var(--gold);line-height:1.2;margin-bottom:7px}.placeholder h3{font:600 21px "Playfair Display",serif;margin:0 0 5px}.placeholder p{margin:0 0 12px;color:var(--muted);font-size:14px}.coming{display:inline-block;border-radius:30px;background:#b89462;color:white;padding:5px 20px;font-size:12px}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:42px;padding:44px clamp(24px,6.5vw,90px);background:#fbf7ef}.about{border-right:1px solid var(--gold);padding-right:35px}.lower h2{font:600 28px "Playfair Display",serif;margin:0 0 14px}.about p{max-width:520px;line-height:1.75;color:#51483f}.signature{font:italic 34px "Playfair Display",serif;margin-top:18px;color:#30251c}.outline-button{display:inline-block;border:1px solid var(--gold);border-radius:25px;padding:10px 20px;margin-top:5px;font:600 13px "Playfair Display",serif}
+    .quote{background:#f4eadb;border:1px solid #ead9c1;border-radius:12px;padding:24px;text-align:center;color:#46392d;line-height:1.7}.quote-mark{font:40px "Playfair Display",serif;color:var(--gold);line-height:.8}.quote small{display:block;margin-top:10px;color:var(--muted)}
+    footer{background:var(--dark);color:#f6eee2;padding:28px clamp(22px,5vw,72px) 18px}.foot-top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid #74624d}.foot-links{display:flex;gap:28px;font:15px "Playfair Display",serif}.social{color:#e2c28c;letter-spacing:8px}.copyright{display:flex;justify-content:space-between;gap:15px;padding-top:16px;color:#d5c8b6;font-size:12px}.motto{font:italic 14px "Playfair Display",serif;color:#d8b477}
+    @media(max-width:760px){.topbar{height:auto;min-height:72px;flex-wrap:wrap;padding:14px 18px;gap:12px}.brand-name{font-size:21px}nav{order:3;width:100%;justify-content:space-between;gap:12px;font-size:14px}.follow{padding:10px 14px}.hero{min-height:420px;background-position:62% center;padding:58px 24px}.hero-copy{max-width:560px}.eyebrow{letter-spacing:2.5px;font-size:10px}.eyebrow:after{width:38px}h1{letter-spacing:-1px}.showcase{padding:30px 18px}.section-title{font-size:24px;gap:12px}.section-title:before,.section-title:after{width:10vw}.lower{grid-template-columns:1fr;gap:28px;padding:34px 24px}.about{border-right:0;border-bottom:1px solid var(--gold);padding:0 0 28px}.foot-top,.copyright{flex-direction:column;align-items:flex-start}.foot-links{flex-wrap:wrap;gap:18px}.social{letter-spacing:6px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Hade Ravielle home"><span class="brand-mark">♧</span><span><span class="brand-name">Hade Ravielle</span><span class="brand-sub">AUTHOR PORTFOLIO</span></span></a>
+    <nav aria-label="Main navigation"><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#library">Library</a><a href="#contact">Contact</a></nav>
+    <a class="follow" href="#contact"><span>★</span> Follow Me</a>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Author · Creator · Storyteller</div>
+        <h1>Hade Ravielle</h1>
+        <p class="script">Stories, ideas &amp; possibilities.</p>
+        <p class="tagline">One author, countless topics, endless possibilities.</p>
+        <a class="gold-button" href="#featured">Explore My Work&nbsp; ›</a>
+      </div>
+    </section>
+    <section class="showcase" id="featured">
+      <h2 class="section-title">Featured Works</h2>
+      <div class="placeholder">
+        <div class="placeholder-icon">♧</div>
+        <h3>Your featured work will appear here.</h3>
+        <p>A space for your best creations.</p>
+        <span class="coming">Coming Soon</span>
+      </div>
+      <h2 class="section-title" id="library">My eBook Library</h2>
+      <div class="placeholder">
+        <div class="placeholder-icon">▤</div>
+        <h3>Your library is waiting.</h3>
+        <p>Your books and creations will be displayed here.</p>
+        <span class="coming">Coming Soon</span>
+      </div>
+    </section>
+    <section class="lower" id="about">
+      <div class="about">
+        <h2>About the Author</h2>
+        <p>Hade Ravielle is an independent author and creator who turns ideas into engaging, informative, and enjoyable digital reading experiences. Exploring a wide range of topics, each project is created with curiosity, creativity, and readers in mind.</p>
+        <a class="outline-button" href="#contact">Get in Touch&nbsp; →</a>
+        <div class="signature">Hade Ravielle</div>
+      </div>
+      <div>
+        <h2>Reader Notes</h2>
+        <div class="quote"><div class="quote-mark">“</div><strong>A space for genuine reader feedback.</strong><br>Thoughts and testimonials will be shared here as the library grows.<small>— Reader notes coming soon</small></div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="foot-top">
+      <a class="brand" href="#home"><span class="brand-mark">♧</span><span><span class="brand-name" style="color:#fff">Hade Ravielle</span><span class="brand-sub" style="color:#c7b69e">AUTHOR PORTFOLIO</span></span></a>
+      <div class="foot-links"><a href="#home">Home</a><a href="#about">About</a><a href="#library">Library</a><a href="mailto:YOUR-EMAIL@example.com">Contact</a></div>
+      <div class="social">✉　◎　◉</div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span><span class="motto">Read · Learn · Be Inspired</span></div>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
