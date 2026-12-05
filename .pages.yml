@@ -1,0 +1,59 @@
+
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: site
+    label: Website Content
+    type: file
+    path: data/site.json
+    fields:
+      - name: author
+        label: Author Name
+        type: string
+      - name: eyebrow
+        label: Hero Label
+        type: string
+      - name: headline
+        label: Homepage Headline
+        type: string
+      - name: tagline
+        label: Tagline
+        type: text
+      - name: bio
+        label: About Me
+        type: rich-text
+      - name: email
+        label: Contact Email
+        type: string
+      - name: featured
+        label: Featured Works
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: cover
+            type: image
+          - name: link
+            type: string
+      - name: books
+        label: eBook Library
+        type: object
+        list: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: cover
+            type: image
+          - name: link
+            type: string
+
+settings:
+  content:
+    merge: true
