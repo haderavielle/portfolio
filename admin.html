@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hade Ravielle | Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5efe5;--paper:#fbf7ef;--ink:#211b16;--muted:#766b5e;--gold:#b88a48;--line:#d9c6a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+header{background:#17120e;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font:600 24px "Playfair Display",serif;margin:0}
+header a{color:#e8d0a9;text-decoration:none}
+main{max-width:900px;margin:35px auto;padding:0 18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
+h2{font:600 25px "Playfair Display",serif;margin:0 0 18px}
+h3{font:600 19px "Playfair Display",serif}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font:15px "DM Sans",sans-serif;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:24px;background:#211b16;color:white;padding:12px 20px;font-weight:600;cursor:pointer;margin-top:12px}
+button.secondary{background:#e9ddca;color:#211b16}
+button.danger{background:#8b342b}
+.item{border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;background:#fff}
+#editor,#status{display:none}
+#status{padding:12px;background:#eee4d5;border-radius:8px;margin:12px 0;white-space:pre-wrap}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>Hade Ravielle · Admin</h1>
+<a href="./">View website ↗</a>
+</header>
+<main>
+<section class="panel" id="login">
+<h2>Admin Login</h2>
+<p>Sign in to manage your author portfolio.</p>
+<label for="password">Admin password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter your admin password">
+<button id="loginBtn">Sign in</button>
+<div id="loginStatus"></div>
+</section>
+
+<div id="editor">
+<section class="panel">
+<h2>Author Profile</h2>
+<label for="author">Author Name</label><input id="author">
+<label for="eyebrow">Hero Label</label><input id="eyebrow">
+<label for="headline">Homepage Headline</label><input id="headline">
+<label for="tagline">Tagline</label><textarea id="tagline"></textarea>
+<label for="bio">About Me</label><textarea id="bio"></textarea>
+<label for="email">Contact Email</label><input id="email" type="email">
+</section>
+
+<section class="panel">
+<h2>Featured Works</h2>
+<div id="featuredList"></div>
+<button class="secondary" id="addFeatured">+ Add Featured Work</button>
+</section>
+
+<section class="panel">
+<h2>eBook Library</h2>
+<div id="booksList"></div>
+<button class="secondary" id="addBook">+ Add eBook</button>
+</section>
+
+<section class="panel">
+<h2>Save Your Website</h2>
+<p><small>Your changes will be committed to your GitHub repository.</small></p>
+<button id="saveBtn">Save Changes</button>
+<button class="secondary" id="logoutBtn">Log Out</button>
+</section>
+</div>
+<div id="status" role="status" aria-live="polite"></div>
+</main>
+
+<script>
+const API="https://hade-ravielle-admin.renkatssuuu.workers.dev/api/site";
+let password="";
+let site={};
+
+const $=id=>document.getElementById(id);
+const fields=["author","eyebrow","headline","tagline","bio","email"];
+
+function showStatus(message){
+  $("status").style.display="block";
+  $("status").textContent=message;
+}
+
+function makeItem(item,index,type){
+  const card=document.createElement("div");
+  card.className="item";
+
+  const title=document.createElement("h3");
+  title.textContent=(type==="books"?"eBook ":"Featured Work ")+(index+1);
+  card.appendChild(title);
+
+  const inputs=[
+    ["title","Title"],
+    ["description","Description"],
+    ["cover","Cover Image URL"],
+    ["link","Work or Book URL"]
+  ];
+
+  inputs.forEach(([key,labelText])=>{
+    const label=document.createElement("label");
+    label.textContent=labelText;
+    const input=document.createElement(key==="description"?"textarea":"input");
+    input.value=item[key]||"";
+    input.placeholder=labelText;
+    input.dataset.key=key;
+    label.appendChild(input);
+    card.appendChild(label);
+  });
+
+  const remove=document.createElement("button");
+  remove.className="danger";
+  remove.textContent="Remove";
+  remove.type="button";
+  remove.onclick=()=>{site[type].splice(index,1);renderList(type);};
+  card.appendChild(remove);
+  return card;
+}
+
+function renderList(type){
+  const container=$(type==="books"?"booksList":"featuredList");
+  container.replaceChildren();
+  (site[type]||[]).forEach((item,index)=>{
+    container.appendChild(makeItem(item,index,type));
+  });
+}
+
+function collectList(type){
+  const container=$(type==="books"?"booksList":"featuredList");
+  return [...container.querySelectorAll(".item")].map(card=>{
+    const item={};
+    card.querySelectorAll("[data-key]").forEach(input=>{
+      item[input.dataset.key]=input.value.trim();
+    });
+    return item;
+  });
+}
+
+function fillEditor(){
+  fields.forEach(key=>$(key).value=site[key]||"");
+  renderList("featured");
+  renderList("books");
+  $("login").style.display="none";
+  $("editor").style.display="block";
+}
+
+async function login(){
+  password=$("password").value;
+  $("loginStatus").textContent="Connecting...";
+  try{
+    const response=await fetch(API);
+    if(!response.ok) throw new Error("Could not connect to your website.");
+    const data=await response.json();
+    site=data.site;
+    fillEditor();
+    $("loginStatus").textContent="";
+    $("password").value="";
+  }catch(error){
+    password="";
+    $("loginStatus").textContent=error.message;
+  }
+}
+
+$("loginBtn").onclick=login;
+$("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter") login();
+});
+
+$("addFeatured").onclick=()=>{
+  site.featured.push({title:"",description:"",cover:"",link:""});
+  renderList("featured");
+};
+
+$("addBook").onclick=()=>{
+  site.books.push({title:"",description:"",cover:"",link:""});
+  renderList("books");
+};
+
+$("saveBtn").onclick=async()=>{
+  fields.forEach(key=>site[key]=$(key).value.trim());
+  site.featured=collectList("featured");
+  site.books=collectList("books");
+
+  $("saveBtn").disabled=true;
+  showStatus("Saving your changes to GitHub...");
+
+  try{
+    const response=await fetch(API,{
+      method:"PUT",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+password
+      },
+      body:JSON.stringify(site)
+    });
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||"Save failed.");
+    showStatus("Success! Your website content has been saved to GitHub. Allow a short time for your website to update.");
+  }catch(error){
+    showStatus("Error: "+error.message);
+  }finally{
+    $("saveBtn").disabled=false;
+  }
+};
+
+$("logoutBtn").onclick=()=>{
+  password="";
+  site={};
+  $("editor").style.display="none";
+  $("login").style.display="block";
+  $("password").value="";
+  showStatus("You have logged out.");
+};
+</script>
+</body>
+  </html>
+  
