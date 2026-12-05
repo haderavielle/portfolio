@@ -4,9 +4,16 @@
   "headline": "Stories, ideas & possibilities.",
   "tagline": "One author, countless topics, endless possibilities.",
   "bio": "Hade Ravielle is an independent author and creator who turns ideas into engaging, informative, and enjoyable digital reading experiences.",
-  "email": "",
+  "email": "haderavielle@gmail.com",
   "instagram": "https://www.instagram.com/ds.ner?lqvp=d2ppbXphem04N2pz",
   "tiktok": "https://www.instagram.com/ds.ner?lqvp=d2ppbXphem04N2pz",
   "featured": [],
-  "books": []
+  "books": [
+    {
+      "title": "",
+      "description": "",
+      "cover": "",
+      "link": ""
+    }
+  ]
 }
