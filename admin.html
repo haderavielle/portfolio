@@ -5,226 +5,669 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hade Ravielle | Admin</title>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--cream:#f5efe5;--paper:#fbf7ef;--ink:#211b16;--muted:#766b5e;--gold:#b88a48;--line:#d9c6a8}
+:root{
+  --cream:#f5efe5;
+  --paper:#fbf7ef;
+  --ink:#211b16;
+  --muted:#766b5e;
+  --gold:#b88a48;
+  --line:#d9c6a8;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
-header{background:#17120e;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header h1{font:600 24px "Playfair Display",serif;margin:0}
-header a{color:#e8d0a9;text-decoration:none}
-main{max-width:900px;margin:35px auto;padding:0 18px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
-h2{font:600 25px "Playfair Display",serif;margin:0 0 18px}
-h3{font:600 19px "Playfair Display",serif}
-label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
-input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:white;font:15px "DM Sans",sans-serif;color:var(--ink)}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:24px;background:#211b16;color:white;padding:12px 20px;font-weight:600;cursor:pointer;margin-top:12px}
-button.secondary{background:#e9ddca;color:#211b16}
-button.danger{background:#8b342b}
-.item{border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0;background:#fff}
-#editor,#status{display:none}
-#status{padding:12px;background:#eee4d5;border-radius:8px;margin:12px 0;white-space:pre-wrap}
-small{color:var(--muted)}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:"DM Sans",sans-serif;
+}
+
+header{
+  background:#17120e;
+  color:white;
+  padding:22px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+header h1{
+  font:600 24px "Playfair Display",serif;
+  margin:0;
+}
+
+header a{
+  color:#e8d0a9;
+  text-decoration:none;
+}
+
+main{
+  max-width:900px;
+  margin:35px auto;
+  padding:0 18px;
+}
+
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:24px;
+  margin-bottom:22px;
+}
+
+h2{
+  font:600 25px "Playfair Display",serif;
+  margin:0 0 18px;
+}
+
+h3{
+  font:600 19px "Playfair Display",serif;
+}
+
+label{
+  display:block;
+  font-weight:600;
+  font-size:13px;
+  margin:14px 0 6px;
+}
+
+input,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:white;
+  font:15px "DM Sans",sans-serif;
+  color:var(--ink);
+}
+
+textarea{
+  min-height:85px;
+  resize:vertical;
+}
+
+button{
+  border:0;
+  border-radius:24px;
+  background:#211b16;
+  color:white;
+  padding:12px 20px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:12px;
+}
+
+button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+
+button.secondary{
+  background:#e9ddca;
+  color:#211b16;
+}
+
+button.danger{
+  background:#8b342b;
+}
+
+.item{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+  margin:14px 0;
+  background:#fff;
+}
+
+#editor,#status{
+  display:none;
+}
+
+#status{
+  padding:12px;
+  background:#eee4d5;
+  border-radius:8px;
+  margin:12px 0;
+  white-space:pre-wrap;
+}
+
+small,.hint{
+  color:var(--muted);
+}
+
+.upload-area{
+  margin-top:14px;
+  padding:15px;
+  border:1px dashed var(--gold);
+  border-radius:10px;
+  background:#fbf7ef;
+}
+
+.upload-area input[type="file"]{
+  padding:9px;
+  font-size:13px;
+}
+
+.cover-preview{
+  display:none;
+  width:100%;
+  max-width:190px;
+  aspect-ratio:3/4;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid var(--line);
+  margin-top:12px;
+  background:#eee4d5;
+}
+
+.upload-status{
+  font-size:13px;
+  margin-top:8px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
+
+@media(max-width:600px){
+  main{margin:20px auto}
+  .panel{padding:18px}
+  header h1{font-size:20px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Hade Ravielle · Admin</h1>
-<a href="./">View website ↗</a>
+  <h1>Hade Ravielle · Admin</h1>
+  <a href="./">View website ↗</a>
 </header>
+
 <main>
+
 <section class="panel" id="login">
-<h2>Admin Login</h2>
-<p>Sign in to manage your author portfolio.</p>
-<label for="password">Admin password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Enter your admin password">
-<button id="loginBtn">Sign in</button>
-<div id="loginStatus"></div>
+  <h2>Admin Login</h2>
+  <p>Sign in to manage your author portfolio.</p>
+
+  <label for="password">Admin password</label>
+  <input
+    id="password"
+    type="password"
+    autocomplete="current-password"
+    placeholder="Enter your admin password"
+  >
+
+  <button id="loginBtn">Sign in</button>
+  <div id="loginStatus"></div>
 </section>
 
 <div id="editor">
+
 <section class="panel">
-<h2>Author Profile</h2>
-<label for="author">Author Name</label><input id="author">
-<label for="eyebrow">Hero Label</label><input id="eyebrow">
-<label for="headline">Homepage Headline</label><input id="headline">
-<label for="tagline">Tagline</label><textarea id="tagline"></textarea>
-<label for="bio">About Me</label><textarea id="bio"></textarea>
-<label for="email">Contact Email</label><input id="email" type="email">
+  <h2>Author Profile</h2>
+
+  <label for="author">Author Name</label>
+  <input id="author">
+
+  <label for="eyebrow">Hero Label</label>
+  <input id="eyebrow">
+
+  <label for="headline">Homepage Headline</label>
+  <input id="headline">
+
+  <label for="tagline">Tagline</label>
+  <textarea id="tagline"></textarea>
+
+  <label for="bio">About Me</label>
+  <textarea id="bio"></textarea>
+
+  <label for="email">Contact Email</label>
+  <input id="email" type="email">
+
   <label for="instagram">Instagram Profile URL</label>
-<input id="instagram" type="url" placeholder="https://instagram.com/yourusername">
+  <input id="instagram" type="url" placeholder="https://instagram.com/yourusername">
 
-<label for="tiktok">TikTok Profile URL</label>
-<input id="tiktok" type="url" placeholder="https://tiktok.com/@yourusername">
+  <label for="tiktok">TikTok Profile URL</label>
+  <input id="tiktok" type="url" placeholder="https://tiktok.com/@yourusername">
 </section>
 
 <section class="panel">
-<h2>Featured Works</h2>
-<div id="featuredList"></div>
-<button class="secondary" id="addFeatured">+ Add Featured Work</button>
+  <h2>Featured Works</h2>
+  <p class="hint">Add your featured projects and upload their cover images directly from your device.</p>
+
+  <div id="featuredList"></div>
+
+  <button class="secondary" id="addFeatured" type="button">
+    + Add Featured Work
+  </button>
 </section>
 
 <section class="panel">
-<h2>eBook Library</h2>
-<div id="booksList"></div>
-<button class="secondary" id="addBook">+ Add eBook</button>
+  <h2>eBook Library</h2>
+  <p class="hint">Upload your eBook covers directly from your phone or computer.</p>
+
+  <div id="booksList"></div>
+
+  <button class="secondary" id="addBook" type="button">
+    + Add eBook
+  </button>
 </section>
 
 <section class="panel">
-<h2>Save Your Website</h2>
-<p><small>Your changes will be committed to your GitHub repository.</small></p>
-<button id="saveBtn">Save Changes</button>
-<button class="secondary" id="logoutBtn">Log Out</button>
+  <h2>Save Your Website</h2>
+  <p><small>Your changes will be committed to your GitHub repository.</small></p>
+
+  <button id="saveBtn" type="button">Save Changes</button>
+  <button class="secondary" id="logoutBtn" type="button">Log Out</button>
 </section>
+
 </div>
+
 <div id="status" role="status" aria-live="polite"></div>
+
 </main>
 
 <script>
-const API="https://hade-ravielle-admin.renkatssuuu.workers.dev/api/site";
-let password="";
-let site={};
+const API_ROOT =
+  "https://hade-ravielle-admin.renkatssuuu.workers.dev";
 
-const $=id=>document.getElementById(id);
-const fields=["author","eyebrow","headline","tagline","bio","email","instagram","tiktok"];
+const API = API_ROOT + "/api/site";
+const UPLOAD_API = API_ROOT + "/api/upload";
+
+let password = "";
+let site = {};
+
+const $ = id => document.getElementById(id);
+
+const fields = [
+  "author",
+  "eyebrow",
+  "headline",
+  "tagline",
+  "bio",
+  "email",
+  "instagram",
+  "tiktok"
+];
 
 function showStatus(message){
-  $("status").style.display="block";
-  $("status").textContent=message;
+  $("status").style.display = "block";
+  $("status").textContent = message;
 }
 
 function makeItem(item,index,type){
-  const card=document.createElement("div");
-  card.className="item";
 
-  const title=document.createElement("h3");
-  title.textContent=(type==="books"?"eBook ":"Featured Work ")+(index+1);
+  const card = document.createElement("div");
+  card.className = "item";
+
+  const title = document.createElement("h3");
+  title.textContent =
+    (type === "books" ? "eBook " : "Featured Work ") + (index + 1);
+
   card.appendChild(title);
 
-  const inputs=[
+  const inputs = [
     ["title","Title"],
     ["description","Description"],
-    ["cover","Cover Image URL"],
     ["link","Work or Book URL"]
   ];
 
-  inputs.forEach(([key,labelText])=>{
-    const label=document.createElement("label");
-    label.textContent=labelText;
-    const input=document.createElement(key==="description"?"textarea":"input");
-    input.value=item[key]||"";
-    input.placeholder=labelText;
-    input.dataset.key=key;
+  inputs.forEach(([key,labelText]) => {
+
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    const input = document.createElement(
+      key === "description" ? "textarea" : "input"
+    );
+
+    input.value = item[key] || "";
+    input.placeholder = labelText;
+    input.dataset.key = key;
+
     label.appendChild(input);
     card.appendChild(label);
   });
 
-  const remove=document.createElement("button");
-  remove.className="danger";
-  remove.textContent="Remove";
-  remove.type="button";
-  remove.onclick=()=>{site[type].splice(index,1);renderList(type);};
+  // Hidden field stores the uploaded image URL.
+  const cover = document.createElement("input");
+  cover.type = "hidden";
+  cover.dataset.key = "cover";
+  cover.value = item.cover || "";
+  card.appendChild(cover);
+
+  // Image upload controls.
+  const uploadArea = document.createElement("div");
+  uploadArea.className = "upload-area";
+
+  const uploadLabel = document.createElement("label");
+  uploadLabel.textContent = "Cover Image";
+
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/jpeg,image/png,image/webp,image/gif";
+
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.textContent = "Choose JPG, PNG, WEBP or GIF. Maximum size: 5 MB.";
+
+  const preview = document.createElement("img");
+  preview.className = "cover-preview";
+  preview.alt = "Cover image preview";
+
+  const uploadStatus = document.createElement("div");
+  uploadStatus.className = "upload-status";
+
+  if(item.cover){
+    preview.src = item.cover;
+    preview.style.display = "block";
+    uploadStatus.textContent = "Existing cover image";
+  }
+
+  fileInput.addEventListener("change", async () => {
+
+    const file = fileInput.files[0];
+
+    if(!file) return;
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ];
+
+    if(!allowedTypes.includes(file.type)){
+      uploadStatus.textContent =
+        "Please select a JPG, PNG, WEBP or GIF image.";
+      fileInput.value = "";
+      return;
+    }
+
+    if(file.size > 5 * 1024 * 1024){
+      uploadStatus.textContent =
+        "Image is too large. Please choose an image under 5 MB.";
+      fileInput.value = "";
+      return;
+    }
+
+    if(!password){
+      uploadStatus.textContent =
+        "Please sign in again before uploading.";
+      return;
+    }
+
+    uploadStatus.textContent = "Uploading image...";
+    fileInput.disabled = true;
+
+    try{
+
+      const dataUrl = await new Promise((resolve,reject) => {
+
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(
+          new Error("Could not read the selected image.")
+        );
+
+        reader.readAsDataURL(file);
+      });
+
+      const base64 = dataUrl.split(",")[1];
+
+      const response = await fetch(UPLOAD_API,{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json",
+          "Authorization":"Bearer " + password
+        },
+        body:JSON.stringify({
+          name:file.name,
+          contentType:file.type,
+          data:base64
+        })
+      });
+
+      const result = await response.json();
+
+      if(!response.ok){
+        throw new Error(result.error || "Image upload failed.");
+      }
+
+      cover.value = result.url;
+
+      preview.src = result.url;
+      preview.style.display = "block";
+
+      uploadStatus.textContent =
+        "Image uploaded successfully!";
+
+      showStatus("Cover image uploaded. Remember to save your website changes.");
+
+    }catch(error){
+
+      uploadStatus.textContent = "Error: " + error.message;
+
+    }finally{
+
+      fileInput.disabled = false;
+    }
+  });
+
+  uploadLabel.appendChild(fileInput);
+
+  uploadArea.appendChild(uploadLabel);
+  uploadArea.appendChild(hint);
+  uploadArea.appendChild(preview);
+  uploadArea.appendChild(uploadStatus);
+
+  card.appendChild(uploadArea);
+
+  // Remove item.
+  const remove = document.createElement("button");
+  remove.className = "danger";
+  remove.textContent = "Remove";
+  remove.type = "button";
+
+  remove.onclick = () => {
+
+    site[type] = collectList(type);
+
+    site[type].splice(index,1);
+
+    renderList(type);
+  };
+
   card.appendChild(remove);
+
   return card;
 }
 
 function renderList(type){
-  const container=$(type==="books"?"booksList":"featuredList");
+
+  const container = $(
+    type === "books" ? "booksList" : "featuredList"
+  );
+
   container.replaceChildren();
-  (site[type]||[]).forEach((item,index)=>{
+
+  (site[type] || []).forEach((item,index) => {
     container.appendChild(makeItem(item,index,type));
   });
 }
 
 function collectList(type){
-  const container=$(type==="books"?"booksList":"featuredList");
-  return [...container.querySelectorAll(".item")].map(card=>{
-    const item={};
-    card.querySelectorAll("[data-key]").forEach(input=>{
-      item[input.dataset.key]=input.value.trim();
+
+  const container = $(
+    type === "books" ? "booksList" : "featuredList"
+  );
+
+  return [...container.querySelectorAll(".item")].map(card => {
+
+    const item = {};
+
+    card.querySelectorAll("[data-key]").forEach(input => {
+      item[input.dataset.key] = input.value.trim();
     });
+
     return item;
   });
 }
 
 function fillEditor(){
-  fields.forEach(key=>$(key).value=site[key]||"");
+
+  fields.forEach(key => {
+    $(key).value = site[key] || "";
+  });
+
   renderList("featured");
   renderList("books");
-  $("login").style.display="none";
-  $("editor").style.display="block";
+
+  $("login").style.display = "none";
+  $("editor").style.display = "block";
 }
 
 async function login(){
-  password=$("password").value;
-  $("loginStatus").textContent="Connecting...";
+
+  password = $("password").value;
+
+  if(!password){
+    $("loginStatus").textContent = "Please enter your password.";
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+  $("loginStatus").textContent = "Connecting...";
+
   try{
-    const response=await fetch(API);
-    if(!response.ok) throw new Error("Could not connect to your website.");
-    const data=await response.json();
-    site=data.site;
+
+    const response = await fetch(API,{
+      headers:{
+        "Authorization":"Bearer " + password
+      }
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.error || "Login failed.");
+    }
+
+    site = data.site;
+
     fillEditor();
-    $("loginStatus").textContent="";
-    $("password").value="";
+
+    $("loginStatus").textContent = "";
+    $("password").value = "";
+
   }catch(error){
-    password="";
-    $("loginStatus").textContent=error.message;
+
+    password = "";
+    $("loginStatus").textContent = error.message;
+
+  }finally{
+
+    $("loginBtn").disabled = false;
   }
 }
 
-$("loginBtn").onclick=login;
-$("password").addEventListener("keydown",e=>{
-  if(e.key==="Enter") login();
+$("loginBtn").onclick = login;
+
+$("password").addEventListener("keydown",e => {
+  if(e.key === "Enter") login();
 });
 
-$("addFeatured").onclick=()=>{
-  site.featured.push({title:"",description:"",cover:"",link:""});
+$("addFeatured").onclick = () => {
+
+  site.featured = collectList("featured");
+
+  site.featured.push({
+    title:"",
+    description:"",
+    cover:"",
+    link:""
+  });
+
   renderList("featured");
 };
 
-$("addBook").onclick=()=>{
-  site.books.push({title:"",description:"",cover:"",link:""});
+$("addBook").onclick = () => {
+
+  site.books = collectList("books");
+
+  site.books.push({
+    title:"",
+    description:"",
+    cover:"",
+    link:""
+  });
+
   renderList("books");
 };
 
-$("saveBtn").onclick=async()=>{
-  fields.forEach(key=>site[key]=$(key).value.trim());
-  site.featured=collectList("featured");
-  site.books=collectList("books");
+$("saveBtn").onclick = async () => {
 
-  $("saveBtn").disabled=true;
+  fields.forEach(key => {
+    site[key] = $(key).value.trim();
+  });
+
+  site.featured = collectList("featured");
+  site.books = collectList("books");
+
+  $("saveBtn").disabled = true;
+
   showStatus("Saving your changes to GitHub...");
 
   try{
-    const response=await fetch(API,{
+
+    const response = await fetch(API,{
       method:"PUT",
       headers:{
         "Content-Type":"application/json",
-        "Authorization":"Bearer "+password
+        "Authorization":"Bearer " + password
       },
       body:JSON.stringify(site)
     });
-    const result=await response.json();
-    if(!response.ok) throw new Error(result.error||"Save failed.");
-    showStatus("Success! Your website content has been saved to GitHub. Allow a short time for your website to update.");
+
+    const result = await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Save failed.");
+    }
+
+    showStatus(
+      "Success! Your website content has been saved to GitHub. Allow a short time for your website to update."
+    );
+
   }catch(error){
-    showStatus("Error: "+error.message);
+
+    showStatus("Error: " + error.message);
+
   }finally{
-    $("saveBtn").disabled=false;
+
+    $("saveBtn").disabled = false;
   }
 };
 
-$("logoutBtn").onclick=()=>{
-  password="";
-  site={};
-  $("editor").style.display="none";
-  $("login").style.display="block";
-  $("password").value="";
+$("logoutBtn").onclick = () => {
+
+  password = "";
+  site = {};
+
+  $("editor").style.display = "none";
+  $("login").style.display = "block";
+
+  $("password").value = "";
+
   showStatus("You have logged out.");
 };
 </script>
+
 </body>
-  </html>
-  
+</html>
